@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>the best password generator</title>
+  <link rel="stylesheet" href="tbpg.css">
+  <script src="tbpg.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1><span>the best</span> <span>password generator</span></h1>
+
+    <section class="generator" aria-label="password generator controls">
+      <button class="password" id="password" type="button" aria-labelledby="password-action password-text">
+        <span class="sr-only" id="password-action">copy generated password</span><span id="password-text"></span>
+      </button>
+
+      <div class="strength" id="strength" aria-live="polite" aria-atomic="true">
+        <div class="strength-meta"><strong id="strength-label"></strong><span id="entropy"></span></div>
+        <div class="segments" aria-hidden="true">
+          <span class="segment"></span><span class="segment"></span><span class="segment"></span>
+          <span class="segment"></span><span class="segment"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="copy-wrap">
+          <button class="action copy" id="copy" type="button" aria-label="copy password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path id="copy-icon" d="M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3 M9 3h6v5H9z"/>
+            </svg>
+            <span id="copy-label">copy</span>
+          </button>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+        <button class="action regenerate" id="regenerate" type="button" aria-label="regenerate password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 4v6h-6 M20 10a8 8 0 1 0-.9 6"/>
+          </svg>
+          regenerate
+        </button>
+      </div>
+
+      <div class="settings">
+        <div class="length-label">
+          <label for="length">password length</label>
+          <output id="length-value" for="length" aria-hidden="true">16</output>
+        </div>
+        <div class="range">
+          <div class="track" aria-hidden="true"></div>
+          <input id="length" type="range" min="8" max="64" value="16" aria-valuetext="16 characters">
+        </div>
+        <fieldset>
+          <legend>character options</legend>
+          <div class="options">
+            <label class="option" for="symbols"><input id="symbols" type="checkbox" checked> symbols</label>
+            <label class="option" for="numbers"><input id="numbers" type="checkbox" checked> numbers</label>
+            <label class="option" for="uppercase"><input id="uppercase" type="checkbox" checked> uppercase letters</label>
+            <label class="option" for="lowercase"><input id="lowercase" type="checkbox" checked> lowercase letters</label>
+            <label class="option" for="ambiguous"><input id="ambiguous" type="checkbox"> exclude ambiguous characters</label>
+          </div>
+        </fieldset>
+        <div class="sr-only" id="option-status" role="status"></div>
+      </div>
+      <noscript><p>enable javascript to generate passwords.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>
